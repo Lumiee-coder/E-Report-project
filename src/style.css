@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Tactical Dark Mode ===== */
+body {
+  background: #0f172a;
+  color: #f8fafc;
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(245,158,11,.08), transparent 40%),
+    linear-gradient(rgba(148,163,184,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148,163,184,.035) 1px, transparent 1px);
+  background-size: auto, 32px 32px, 32px 32px;
+}
+
+/* ===== Background kustom =====
+   Aktif otomatis bila ada file src/assets/ArenaBreakoutBg.png; main.js menambah class .has-custom-bg
+   dan mengisi --bg-img. Tanpa file tersebut, tampilan default di atas tetap dipakai.
+   --bg-overlay: 0 = foto apa adanya, 1 = tertutup penuh warna gelap (agar teks tetap terbaca). */
+:root { --bg-overlay: 0.78; }
+body.has-custom-bg {
+  background-image:
+    linear-gradient(rgba(15,23,42,var(--bg-overlay)), rgba(15,23,42,var(--bg-overlay))),
+    var(--bg-img);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* ===== Animasi kartu & modal ===== */
+@keyframes cardIn { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+.card-in { animation: cardIn .4s cubic-bezier(.2,.7,.2,1) both; }
+
+.grid-out > * { opacity: 0; transform: translateY(6px); transition: opacity .16s, transform .16s; }
+
+.bar-fill { width: 0; transition: width .8s cubic-bezier(.2,.7,.2,1); }
+
+@keyframes modalIn { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+.modal-in { animation: modalIn .25s ease-out both; }
+
+/* ===== Utility kustom ===== */
+.scroll-thin::-webkit-scrollbar { width: 8px; height: 6px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #334155; border-radius: 8px; }
+
+.clip-tac { clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
+
+.clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ===== Skeleton loading gambar ===== */
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+.shimmer { background: linear-gradient(90deg, #0f172a 25%, #1e293b 50%, #0f172a 75%); background-size: 200% 100%; animation: shimmer 1.6s infinite; }

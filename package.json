@@ -1,0 +1,23 @@
+{
+  "name": "arena-breakout-ereport",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Arena Breakout Master E-Report & Encyclopedia (Vite + Vanilla JS + Tailwind CSS)",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "images:list": "node scripts/images.mjs list",
+    "images:check": "node scripts/images.mjs check"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.7.0",
+    "postcss": "^8.5.33",
+    "tailwindcss": "^3.4.14",
+    "vite": "^5.4.10"
+  }
+}

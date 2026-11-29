@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/png" href="./assets/ArenaBreakout-C76m1_kB.png" class="w-20">
+<title>Arena Breakout </title>
+  <script type="module" crossorigin src="./assets/index-507NuiSa.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BJiXPv_M.css">
+</head>
+<body class="min-h-screen antialiased">
+
+<!-- ================= NAVBAR ================= -->
+<header class="sticky top-0 z-40 border-b border-tac-line bg-tac-bg/95 backdrop-blur">
+  <div class="max-w-7xl mx-auto px-4 pt-3 flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-5">
+    <div class="flex items-center gap-3 shrink-0">
+      
+      <div class="leading-tight">
+        <img class="w-170 h-12" src="./assets/ArenaBreakout-C76m1_kB.png" alt="Logoo">
+      </div>
+    </div>
+    <div class="flex-1 relative">
+      <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search" type="text" autocomplete="off" placeholder='Pencarian global: nama item, kaliber, kategori… (mis. "M855", "7.62x51", "GPU")'
+        class="w-full bg-tac-card border border-tac-line rounded-lg pl-10 pr-4 py-2.5 text-sm placeholder-slate-500 focus:outline-none focus:border-tac-accent focus:ring-1 focus:ring-tac-accent transition" />
+    </div>
+    <div id="sourceBadge" class="shrink-0 text-xs font-mono px-3 py-2  border border-tac-line bg-tac-card text-slate-300 flex items-center pl-10 "></div>
+  </div>
+  <nav id="tabs" class="max-w-7xl mx-auto px-4 mt-3 flex gap-1 overflow-x-auto scroll-thin"></nav>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-4 gap-6">
+
+  <!-- ================= MAIN (75%) ================= -->
+  <section class="lg:col-span-3 order-2 lg:order-1 min-w-0">
+    <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+      <div>
+        <h2 id="listTitle" class="text-xl font-bold"></h2>
+        <p id="listMeta" class="text-sm text-slate-400"></p>
+      </div>
+      <label class="text-xs text-slate-400 flex items-center gap-2 font-mono">URUTKAN
+        <select id="sort" class="bg-tac-card border border-tac-line rounded-md px-2 py-1.5 text-sm text-slate-200 focus:outline-none focus:border-tac-accent"></select>
+      </label>
+    </div>
+    <div id="grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    <div id="empty" class="hidden text-center py-14 border border-dashed border-tac-line rounded-xl text-slate-400">
+      <p class="text-lg font-semibold text-slate-300">Tidak ada item ditemukan di modul ini</p>
+      <div id="otherHits" class="mt-3 flex flex-wrap justify-center gap-2"></div>
+    </div>
+    <p class="mt-8 text-xs text-slate-500 leading-relaxed">
+      Foto item memakai berkas lokal dari folder <code class="text-slate-400">src/assets/items/</code>; item tanpa foto menampilkan ikon taktis. Angka pada dataset adalah <b>estimasi relatif</b> (skala 0–100 untuk bar; RPM, velocity, harga, dan durability dalam satuan masing-masing) untuk perbandingan, bukan angka resmi in-game, dan dapat berubah karena patch. Deskripsi dibuat otomatis dari data item. Silakan verifikasi ke game.
+    </p>
+  </section>
+
+  <!-- ================= SIDEBAR (25%) ================= -->
+  <aside class="lg:col-span-1 order-1 lg:order-2">
+    <div class="lg:sticky lg:top-36 bg-tac-card/80 border border-tac-line rounded-xl p-4">
+      <h3 id="sideTitle" class="text-xs font-mono uppercase tracking-[.25em] text-tac-accent mb-3"></h3>
+      <nav id="cats" class="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-y-auto lg:max-h-[60vh] pb-1 scroll-thin"></nav>
+      <div class="mt-5 pt-4 border-t border-tac-line text-xs text-slate-400 space-y-1 font-mono">
+        <div class="flex justify-between"><span>Ditampilkan</span><span id="statShown" class="text-white">0</span></div>
+        <div class="flex justify-between"><span>Total modul</span><span id="statTotal" class="text-white">0</span></div>
+        <div class="flex justify-between"><span>Total database</span><span id="statAll" class="text-white">0</span></div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<!-- ================= MODAL ================= -->
+<div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+  <div id="modalBackdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+  <div class="modal-in relative w-full max-w-2xl max-h-[90vh] overflow-y-auto scroll-thin bg-tac-card border border-tac-line rounded-2xl shadow-2xl">
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+</body>
+</html>
